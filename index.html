@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday 💖</title>
+
+  <!-- ฟอนต์ -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      font-family:'Poppins', sans-serif;
+      overflow:hidden;
+
+      background: linear-gradient(270deg, #ff758c, #ff7eb3, #ff4d6d);
+      background-size: 600% 600%;
+      animation: bgMove 10s ease infinite;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      color:white;
+      font-size:40px;
+      letter-spacing:2px;
+      text-shadow: 0 0 15px pink, 0 0 30px red;
+      animation: fadeIn 1.5s ease;
+    }
+
+    #box {
+      width:160px;
+      height:160px;
+      background:white;
+      border-radius:20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      margin-top:20px;
+      transition:0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    #box:hover {
+      transform: scale(1.1);
+      background:pink;
+    }
+
+    #box:active {
+      transform: scale(0.9);
+    }
+
+    #text {
+      display:none;
+      color:white;
+      font-size:24px;
+      margin-top:20px;
+      text-align:center;
+      animation: fadeIn 1s ease;
+      text-shadow: 0 0 10px pink, 0 0 20px red;
+    }
+
+    #cat {
+      display:none;
+      width:220px;
+      margin-top:20px;
+      border-radius:20px;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(20px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    .heart {
+      position:absolute;
+      animation: float 4s linear infinite;
+      filter: drop-shadow(0 0 10px pink);
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity:1; }
+      to { transform: translateY(-600px); opacity:0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1>H B D 🎂⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖</h1>
+
+<div id="box" onclick="showAll()">
+  Click 💌
+</div>
+
+<p id="text">
+  Happy birthday na DONUT <br>
+  You make my world better every day.<br>
+  มีความสุขมากๆเติมแมวบ่อยๆได้กลับบ้านเร็วๆ5555555
+</p>
+
+<img id="cat" src="https://i.pinimg.com/736x/e4/21/3b/e4213b97b45235230b8073664eaf615a.jpg">
+
+<!-- เพลง -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showAll() {
+  let box = document.getElementById("box");
+
+  // กล่องหาย
+  box.style.opacity = "0";
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 300);
+
+  // เล่นเพลง
+  setTimeout(() => {
+    document.getElementById("music").play();
+  }, 300);
+
+  // ข้อความโผล่
+  setTimeout(() => {
+    document.getElementById("text").style.display = "block";
+  }, 600);
+
+  // รูปแมวโผล่
+  setTimeout(() => {
+    document.getElementById("cat").style.display = "block";
+  }, 1200);
+
+  // หัวใจลอย
+  for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
